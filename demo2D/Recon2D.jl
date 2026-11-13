@@ -1,7 +1,7 @@
 # Run after Sim2D.jl, in a process exposing only the reconstruction GPUs.
 operator = "kernel"
 gpus = [0]
-iterations = 100  # Stop before the observed Float32 CGNR semiconvergence.
+iterations = 20
 
 length(ARGS) <= 1 || error("Usage: julia demo2D/Recon2D.jl [DATASET.mat]")
 dataset = isempty(ARGS) ?

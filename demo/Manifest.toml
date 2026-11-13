@@ -712,11 +712,11 @@ version = "0.1.0"
 
 [[deps.HighOrderMRISim]]
 deps = ["CUDA", "Functors", "ImageDistances", "ImageMorphology", "ImageQualityIndexes", "ImageTransformations", "Interpolations", "KernelAbstractions", "KomaMRI", "KomaMRIBase", "KomaMRICore", "KomaMRIFiles", "KomaMRIPlots", "LinearAlgebra", "MAT", "MRIBase", "Parameters", "Pkg", "ProgressMeter", "PyPlot", "Reexport", "Statistics", "ThreadsX"]
-git-tree-sha1 = "0874afcaa06bd275b4b6843caf7a571e197ba239"
-repo-rev = "v0.2.2"
+git-tree-sha1 = "296bfe930b99fef0924cbda342509ca2d33e708b"
+repo-rev = "v0.2.3"
 repo-url = "https://github.com/BennyZhang-Codes/HighOrderMRISim.jl.git"
 uuid = "6437142c-3aa9-4303-9277-bb0012cca490"
-version = "0.2.2"
+version = "0.2.3"
 
 [[deps.HostCPUFeatures]]
 deps = ["BitTwiddlingConvenienceFunctions", "IfElse", "Libdl", "Preferences", "Static"]

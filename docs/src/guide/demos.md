@@ -15,7 +15,7 @@ the root Julia project. From the repository root, run:
 julia --startup-file=no --project=demo -e 'using Pkg; Pkg.instantiate()'
 ```
 
-The demo manifest pins HighOrderMRISim to `v0.2.2` (`a776bac`).
+The demo manifest pins HighOrderMRISim to `v0.2.3` (`08df1db`).
 HighOrderMRI and its `MRIGeometry`
 subpackage remain at the validated commit `245e430`. The pinned dependencies
 use public HTTPS repositories.
@@ -69,10 +69,9 @@ writes `output/3d/3d-1111-physical-kernel-reconstruction.mat`.
 | 2D | 200 × 200 × 1 | 200 × 200 × 4 mm | Float32, `"1111"` | Cached `HighOrderKernelOp` |
 | 3D | 100 × 100 × 35 | 200 × 200 × 70 mm | Float32, `"1111"` | Blocked `HighOrderKernelOp` |
 
-Both scripts use CGNR with normalized sampling-density weights and zero L2
-regularization. The 2D demo caps CGNR at 100 iterations to stop before the
-observed Float32 semiconvergence; the 3D demo retains 200 iterations. This is a
-dataset-specific safeguard, not a universal stopping rule. Edit `operator` in the reconstruction script to select
+Both scripts use 20 CGNR iterations with normalized sampling-density weights
+and zero L2 regularization. This fixed iteration budget is not a universal
+stopping rule. Edit `iterations` to change it, or `operator` to select
 `"lowrank"` or `"kernel"`. Pass a dataset path as the sole script argument to
 reconstruct a different export. LowRank requires centered Cartesian
 coordinates on the active Fourier axes and equal samples per acquired readout.
@@ -97,13 +96,14 @@ julia --startup-file=no --project=demo --threads=8 demo3D/4_recon.jl \
 
 Density mode disables T1 and T2 relaxation and prepares ideal transverse spin
 density at each RF center, retaining the modeled phase through the RF tail.
-It is a validation control, not a correction for physical data. The validated
-reference results, without fitted intensity or phase scaling, were:
+It is a validation control, not a correction for physical data. With the pinned
+environment and 20 CGNR iterations, the validated reference results without
+fitted intensity or phase scaling were:
 
 | Control | Magnitude NRMSE | Magnitude SSIM |
 | --- | --- | --- |
-| 2D spin density | 1.43% | 0.99035 |
-| 3D spin density | 1.20% | 0.99520 |
+| 2D spin density | 1.74% | 0.98848 |
+| 3D spin density | 1.89% | 0.99246 |
 
 The reconstruction MAT file contains `image`, `rho`, `mode`, and `metrics`.
 Compare runs with the same mode, grid, field-order mask, and reconstruction
